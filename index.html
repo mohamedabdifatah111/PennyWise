@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PennyWise | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">PennyWise</div>
+        <ul class="nav-links">
+            <li class="active" data-page="home"><span>🏠</span><label>Home</label></li>
+            <li data-page="stats"><span>📊</span><label>Stats</label></li>
+            <li data-page="cards"><span>💳</span><label>Cards</label></li>
+            <li data-page="settings"><span>⚙️</span><label>Settings</label></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header>
+            <h1 id="page-title">Dashboard</h1>
+        </header>
+
+        <section class="stats-grid">
+            <div class="card">Total Balance <h3 id="total-balance">$0</h3></div>
+            <div class="card">Expenses <h3 id="total-expenses">$0</h3></div>
+            <div class="card">Savings <h3 id="total-savings">$0</h3></div>
+        </section>
+
+        <section class="spending-chart">
+            <h2>Spending Breakdown</h2>
+            <div class="chart-container">
+                <div class="bar-group"><div class="bar" style="height: 60%; background: #60a5fa;"></div><label>Food</label></div>
+                <div class="bar-group"><div class="bar" style="height: 40%; background: #34d399;"></div><label>Rent</label></div>
+                <div class="bar-group"><div class="bar" style="height: 85%; background: #f87171;"></div><label>Bills</label></div>
+            </div>
+        </section>
+
+        <section class="transactions">
+            <h2>Recent Transactions</h2>
+            <div id="transaction-list">
+                </div>
+        </section>
+
+        <button id="openModal" class="fab">+</button>
+    </main>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>New Transaction</h2>
+                <button id="closeModal">&times;</button>
+            </div>
+            <form id="transactionForm">
+                <input type="text" id="vendorInput" placeholder="Vendor Name" required>
+                <input type="number" id="amountInput" placeholder="Amount" required>
+                <select id="statusInput">
+                    <option value="completed">Completed</option>
+                    <option value="pending">Pending</option>
+                </select>
+                <button type="submit" class="save-btn">Add Transaction</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
